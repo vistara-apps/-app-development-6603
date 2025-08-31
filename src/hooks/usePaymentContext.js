@@ -28,7 +28,7 @@ export function usePaymentContext() {
     console.log(`decoded payment response: ${JSON.stringify(decoded)}`);
     
     return decoded;
-  }, [walletClient]);
+  }, [walletClient, isError, isLoading]);
 
   return { createSession };
 }

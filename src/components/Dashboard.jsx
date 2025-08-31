@@ -1,126 +1,140 @@
 import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LineChart, Line } from 'recharts';
-import { TrendingUp, DollarSign, Mic, Users } from 'lucide-react';
+import { TrendingUp, DollarSign, Clock, Mic } from 'lucide-react';
 
-const usageData = [
-  { name: 'Mon', sessions: 12, cost: 0.024 },
-  { name: 'Tue', sessions: 19, cost: 0.038 },
-  { name: 'Wed', sessions: 8, cost: 0.016 },
-  { name: 'Thu', sessions: 15, cost: 0.030 },
-  { name: 'Fri', sessions: 22, cost: 0.044 },
-  { name: 'Sat', sessions: 18, cost: 0.036 },
-  { name: 'Sun', sessions: 25, cost: 0.050 },
-];
+const Dashboard = () => {
+  // Mock data for dashboard
+  const stats = {
+    totalSessions: 142,
+    totalSpent: 0.847,
+    avgSessionLength: 45,
+    successRate: 98.5
+  };
 
-const audioLevels = Array.from({ length: 20 }, (_, i) => ({
-  time: i,
-  level: Math.random() * 100
-}));
+  const recentActivity = [
+    { id: 1, type: 'session', time: '2 min ago', cost: 0.003 },
+    { id: 2, type: 'session', time: '15 min ago', cost: 0.005 },
+    { id: 3, type: 'session', time: '1 hour ago', cost: 0.002 },
+    { id: 4, type: 'session', time: '3 hours ago', cost: 0.004 },
+  ];
 
-export function Dashboard() {
+  const usageData = Array.from({ length: 30 }, (_, i) => ({
+    day: i + 1,
+    sessions: Math.floor(Math.random() * 10) + 1,
+    cost: (Math.random() * 0.05).toFixed(4)
+  }));
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      {/* Stats Cards */}
-      <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="glass rounded-lg p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center">
-              <Mic className="w-5 h-5 text-accent" />
-            </div>
+    <div className="space-y-lg">
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-text-secondary text-sm">Sessions Today</p>
-              <p className="text-xl font-semibold">25</p>
+              <p className="text-text-secondary text-sm">Total Sessions</p>
+              <p className="text-2xl font-bold text-text-primary">{stats.totalSessions}</p>
+            </div>
+            <div className="bg-primary/20 p-sm rounded-lg">
+              <Mic className="w-6 h-6 text-primary" />
             </div>
           </div>
         </div>
 
-        <div className="glass rounded-lg p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-5 h-5 text-primary" />
-            </div>
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-text-secondary text-sm">Total Spent</p>
-              <p className="text-xl font-semibold">$0.238</p>
+              <p className="text-2xl font-bold text-text-primary">${stats.totalSpent}</p>
+            </div>
+            <div className="bg-accent/20 p-sm rounded-lg">
+              <DollarSign className="w-6 h-6 text-accent" />
             </div>
           </div>
         </div>
 
-        <div className="glass rounded-lg p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-green-400/20 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-green-400" />
-            </div>
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-text-secondary text-sm">Avg Quality</p>
-              <p className="text-xl font-semibold">94%</p>
+              <p className="text-text-secondary text-sm">Avg Session</p>
+              <p className="text-2xl font-bold text-text-primary">{stats.avgSessionLength}s</p>
+            </div>
+            <div className="bg-yellow-500/20 p-sm rounded-lg">
+              <Clock className="w-6 h-6 text-yellow-500" />
             </div>
           </div>
         </div>
 
-        <div className="glass rounded-lg p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-yellow-400/20 rounded-lg flex items-center justify-center">
-              <Users className="w-5 h-5 text-yellow-400" />
-            </div>
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-text-secondary text-sm">Active Users</p>
-              <p className="text-xl font-semibold">1.2k</p>
+              <p className="text-text-secondary text-sm">Success Rate</p>
+              <p className="text-2xl font-bold text-text-primary">{stats.successRate}%</p>
+            </div>
+            <div className="bg-green-500/20 p-sm rounded-lg">
+              <TrendingUp className="w-6 h-6 text-green-500" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Usage Chart */}
-      <div className="lg:col-span-2 glass rounded-lg p-6">
-        <h3 className="text-lg font-semibold mb-4">Weekly Usage</h3>
-        <ResponsiveContainer width="100%" height={200}>
-          <BarChart data={usageData}>
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Bar dataKey="sessions" fill="hsl(170, 70%, 50%)" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* Audio Visualization */}
-      <div className="glass rounded-lg p-6">
-        <h3 className="text-lg font-semibold mb-4">Live Audio</h3>
-        <ResponsiveContainer width="100%" height={200}>
-          <LineChart data={audioLevels}>
-            <Line 
-              type="monotone" 
-              dataKey="level" 
-              stroke="hsl(170, 70%, 50%)" 
-              strokeWidth={2}
-              dot={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* Recent Transactions */}
-      <div className="lg:col-span-3 glass rounded-lg p-6">
-        <h3 className="text-lg font-semibold mb-4">Recent Transactions</h3>
-        <div className="space-y-3">
-          {[
-            { id: '1', amount: '0.002', status: 'success', time: '2 min ago' },
-            { id: '2', amount: '0.001', status: 'success', time: '5 min ago' },
-            { id: '3', amount: '0.003', status: 'pending', time: '8 min ago' },
-          ].map((tx) => (
-            <div key={tx.id} className="flex items-center justify-between p-3 bg-surface/50 rounded-lg">
-              <div className="flex items-center gap-3">
-                <div className={`w-2 h-2 rounded-full ${
-                  tx.status === 'success' ? 'bg-green-400' : 
-                  tx.status === 'pending' ? 'bg-yellow-400' : 'bg-red-400'
-                }`} />
-                <span className="font-mono text-sm">{tx.amount} USDC</span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+        {/* Usage Chart */}
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <h3 className="text-lg font-semibold mb-lg text-text-primary">30-Day Usage</h3>
+          <div className="h-64 flex items-end space-x-1">
+            {usageData.slice(-14).map((day, index) => (
+              <div key={index} className="flex-1 flex flex-col items-center">
+                <div
+                  className="w-full bg-gradient-to-t from-primary to-accent rounded-t-sm transition-all duration-300 hover:opacity-80"
+                  style={{ height: `${(day.sessions / 10) * 100}%`, minHeight: '2px' }}
+                ></div>
+                <span className="text-xs text-text-secondary mt-1">{day.day}</span>
               </div>
-              <span className="text-text-secondary text-sm">{tx.time}</span>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+          <h3 className="text-lg font-semibold mb-lg text-text-primary">Recent Activity</h3>
+          <div className="space-y-md">
+            {recentActivity.map((activity) => (
+              <div key={activity.id} className="flex items-center justify-between p-md bg-bg/30 rounded-lg">
+                <div className="flex items-center space-x-md">
+                  <div className="bg-primary/20 p-2 rounded-lg">
+                    <Mic className="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-text-primary text-sm font-medium">Voice Session</p>
+                    <p className="text-text-secondary text-xs">{activity.time}</p>
+                  </div>
+                </div>
+                <span className="text-accent font-semibold">${activity.cost.toFixed(6)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Payment Summary */}
+      <div className="bg-surface/50 backdrop-blur-sm rounded-lg p-lg shadow-card">
+        <h3 className="text-lg font-semibold mb-lg text-text-primary">Payment Summary</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <div className="text-center">
+            <p className="text-2xl font-bold text-accent">$0.847</p>
+            <p className="text-text-secondary text-sm">Total Spent (USDC)</p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-bold text-primary">$0.006</p>
+            <p className="text-text-secondary text-sm">Average per Session</p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-bold text-yellow-500">$0.142</p>
+            <p className="text-text-secondary text-sm">This Month</p>
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default Dashboard;
